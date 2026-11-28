@@ -50,4 +50,15 @@ Base URL: `/api/v1/bus-bookings`
 
 ## Running the Project
 
-1. Clone this repository
+1. Clone this repository 
+
+## Screenshots
+
+### Add Booking
+![Add Booking](screenshots/add.png)
+
+### Show Bookings
+![Show Bookings](screenshots/showbooking.png)
+
+### Search Bookings
+![Search Bookings](screenshots/searchby.png)
