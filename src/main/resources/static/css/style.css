@@ -1,0 +1,65 @@
+
+body {
+    background-color: #f4f7fb;
+    font-family: Arial, sans-serif;
+}
+
+.navbar {
+    padding: 15px 0;
+}
+
+.navbar-brand {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+h2 {
+    color: #243b64;
+    font-weight: bold;
+}
+
+.card {
+    border: none;
+    border-radius: 10px;
+}
+
+.card-header {
+    padding: 15px;
+}
+
+.form-control {
+    border-radius: 6px;
+    padding: 10px;
+}
+
+.form-control:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 5px rgba(13, 110, 253, 0.25);
+}
+
+.btn {
+    padding: 9px 18px;
+    border-radius: 6px;
+}
+
+.table {
+    vertical-align: middle;
+}
+
+.table th {
+    white-space: nowrap;
+}
+
+.table thead {
+    background-color: #e9eef7;
+}
+
+@media (max-width: 768px) {
+    h2 {
+        font-size: 22px;
+    }
+
+    .card-body {
+        padding: 15px;
+    }
+}
