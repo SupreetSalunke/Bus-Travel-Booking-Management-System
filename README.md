@@ -58,7 +58,7 @@ Base URL: `/api/v1/bus-bookings`
 ![Add Booking](screenshots/add.png)
 
 ### Show Bookings
-![Show Bookings](screenshots/showbooking.png)
+![Show Bookings](screenshots/showbookings.png)
 
 ### Search Bookings
 ![Search Bookings](screenshots/searchby.png)
