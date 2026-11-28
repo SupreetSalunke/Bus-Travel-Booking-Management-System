@@ -1,0 +1,15 @@
+# Maven build files
+target/
+
+# IDE files
+.classpath
+.project
+.settings/
+
+# Logs
+*.log
+
+# Environment files and secrets
+.env
+.env.*
+!.env.example
