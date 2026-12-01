@@ -7,12 +7,21 @@ const bookingTableBody = document.getElementById("bookingTableBody");
 const formMessage = document.getElementById("formMessage");
 const reportMessage = document.getElementById("reportMessage");
 
+const searchByIDButton = document.getElementById("searchByIDButton");
+const clearSearchButton = document.getElementById("clearSearchButton");
+const showAllButton = document.getElementById("showAllButton");
+
 // Set minimum travel date to today
 document.getElementById("travelDate").min =
     new Date().toLocaleDateString("en-CA");
 
 document.getElementById("reportDate").min =
     new Date().toLocaleDateString("en-CA");
+
+// Attach button event listeners
+searchByIDButton.addEventListener("click", searchByID);
+clearSearchButton.addEventListener("click", clearSearch);
+showAllButton.addEventListener("click", loadBookings);
 
 
 // Display messages
@@ -45,7 +54,6 @@ bookingForm.addEventListener("submit", async function(event) {
 
         if (bookingID) {
 
-            // Update existing booking
             response = await fetch(`${API_URL}/${bookingID}`, {
                 method: "PUT",
                 headers: {
@@ -56,7 +64,6 @@ bookingForm.addEventListener("submit", async function(event) {
 
         } else {
 
-            // Add new booking
             response = await fetch(API_URL, {
                 method: "POST",
                 headers: {
@@ -75,9 +82,21 @@ bookingForm.addEventListener("submit", async function(event) {
         const result = await response.json();
 
         if (bookingID) {
-            showMessage(formMessage, "Booking updated successfully!", "success");
+
+            showMessage(
+                formMessage,
+                "Booking updated successfully!",
+                "success"
+            );
+
         } else {
-            showMessage(formMessage, "Booking created successfully! Booking ID: " + result.bookingID, "success");
+
+            showMessage(
+                formMessage,
+                "Booking created successfully! Booking ID: " + result.bookingID,
+                "success"
+            );
+
         }
 
         bookingForm.reset();
@@ -115,7 +134,6 @@ async function loadBookings() {
     } catch (error) {
 
         bookingTableBody.replaceChildren();
-
         showMessage(formMessage, error.message, "danger");
 
     }
@@ -162,6 +180,7 @@ function displayBookings(bookings) {
 
             const cell = document.createElement("td");
             cell.textContent = value ?? "";
+
             row.appendChild(cell);
 
         });
@@ -189,7 +208,6 @@ function displayBookings(bookings) {
         actionCell.appendChild(cancelButton);
 
         row.appendChild(actionCell);
-
         bookingTableBody.appendChild(row);
 
     });
@@ -243,15 +261,66 @@ async function cancelBooking(id) {
             throw new Error("Unable to cancel booking");
         }
 
-        showMessage(formMessage, "Booking cancelled successfully!", "success");
+        showMessage(
+            formMessage,
+            "Booking cancelled successfully!",
+            "success"
+        );
 
-        // DELETE returns HTTP 204 with no response body.
-        // Therefore, we do not call response.json() here.
         loadBookings();
 
     } catch (error) {
 
         showMessage(formMessage, error.message, "danger");
+
+    }
+
+}
+
+
+// Search booking by ID
+async function searchByID() {
+
+    const bookingID = document.getElementById("reportBookingID").value.trim();
+
+    if (!bookingID || Number(bookingID) <= 0) {
+
+        showMessage(
+            reportMessage,
+            "Please enter a valid Booking ID.",
+            "warning"
+        );
+
+        return;
+    }
+
+    try {
+
+        const response = await fetch(`${API_URL}/${bookingID}`);
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "Booking not found.");
+        }
+
+        displayBookings([data]);
+
+        showMessage(
+            reportMessage,
+            "1 booking found.",
+            "success"
+        );
+
+    } catch (error) {
+
+        displayBookings([]);
+
+        showMessage(
+            reportMessage,
+            error.message,
+            "danger"
+        );
 
     }
 
@@ -265,7 +334,13 @@ async function searchByRoute() {
     const destination = document.getElementById("reportDestination").value.trim();
 
     if (!source || !destination) {
-        showMessage(reportMessage, "Please enter both source and destination.", "warning");
+
+        showMessage(
+            reportMessage,
+            "Please enter both source and destination.",
+            "warning"
+        );
+
         return;
     }
 
@@ -285,7 +360,13 @@ async function searchByDate() {
     const travelDate = document.getElementById("reportDate").value;
 
     if (!travelDate) {
-        showMessage(reportMessage, "Please select a travel date.", "warning");
+
+        showMessage(
+            reportMessage,
+            "Please select a travel date.",
+            "warning"
+        );
+
         return;
     }
 
@@ -304,7 +385,13 @@ async function searchByPassenger() {
     const passengerName = document.getElementById("reportPassenger").value.trim();
 
     if (!passengerName) {
-        showMessage(reportMessage, "Please enter a passenger name.", "warning");
+
+        showMessage(
+            reportMessage,
+            "Please enter a passenger name.",
+            "warning"
+        );
+
         return;
     }
 
@@ -340,9 +427,32 @@ async function searchBookings(url) {
 
     } catch (error) {
 
-        showMessage(reportMessage, error.message, "danger");
+        displayBookings([]);
+
+        showMessage(
+            reportMessage,
+            error.message,
+            "danger"
+        );
 
     }
+
+}
+
+
+// Clear all search fields and show all bookings
+function clearSearch() {
+
+    document.getElementById("reportBookingID").value = "";
+    document.getElementById("reportSource").value = "";
+    document.getElementById("reportDestination").value = "";
+    document.getElementById("reportDate").value = "";
+    document.getElementById("reportPassenger").value = "";
+
+    reportMessage.textContent = "";
+    reportMessage.className = "mt-3";
+
+    loadBookings();
 
 }
 

@@ -51,9 +51,7 @@
 
                         <!-- Passenger Name -->
                         <div class="col-md-6 mb-3">
-                            <label class="form-label">
-                                Passenger Name
-                            </label>
+                            <label class="form-label">Passenger Name</label>
                             <input type="text"
                                    id="passengerName"
                                    class="form-control"
@@ -63,9 +61,7 @@
 
                         <!-- Bus Number -->
                         <div class="col-md-6 mb-3">
-                            <label class="form-label">
-                                Bus Number
-                            </label>
+                            <label class="form-label">Bus Number</label>
                             <input type="text"
                                    id="busNumber"
                                    class="form-control"
@@ -75,9 +71,7 @@
 
                         <!-- Source -->
                         <div class="col-md-6 mb-3">
-                            <label class="form-label">
-                                Source
-                            </label>
+                            <label class="form-label">Source</label>
                             <input type="text"
                                    id="source"
                                    class="form-control"
@@ -87,9 +81,7 @@
 
                         <!-- Destination -->
                         <div class="col-md-6 mb-3">
-                            <label class="form-label">
-                                Destination
-                            </label>
+                            <label class="form-label">Destination</label>
                             <input type="text"
                                    id="destination"
                                    class="form-control"
@@ -99,9 +91,7 @@
 
                         <!-- Travel Date -->
                         <div class="col-md-6 mb-3">
-                            <label class="form-label">
-                                Travel Date
-                            </label>
+                            <label class="form-label">Travel Date</label>
                             <input type="date"
                                    id="travelDate"
                                    class="form-control"
@@ -110,9 +100,7 @@
 
                         <!-- Seat Number -->
                         <div class="col-md-6 mb-3">
-                            <label class="form-label">
-                                Seat Number (1-50)
-                            </label>
+                            <label class="form-label">Seat Number (1-50)</label>
                             <input type="number"
                                    id="seatNumber"
                                    class="form-control"
@@ -123,9 +111,7 @@
 
                         <!-- Ticket Fare -->
                         <div class="col-md-6 mb-3">
-                            <label class="form-label">
-                                Ticket Fare
-                            </label>
+                            <label class="form-label">Ticket Fare</label>
                             <input type="number"
                                    id="ticketFare"
                                    class="form-control"
@@ -137,13 +123,11 @@
                     </div>
 
                     <!-- Form Buttons -->
-                    <button type="submit"
-                            class="btn btn-success">
+                    <button type="submit" class="btn btn-success">
                         Save Booking
                     </button>
 
-                    <button type="reset"
-                            class="btn btn-secondary">
+                    <button type="reset" class="btn btn-secondary">
                         Clear
                     </button>
 
@@ -153,7 +137,6 @@
 
             </div>
         </div>
-
 
         <!-- All Bookings Table -->
         <div class="card shadow mb-4">
@@ -181,14 +164,13 @@
                     </thead>
 
                     <tbody id="bookingTableBody">
-                        <!-- Booking records will be displayed here -->
+                        <!-- Booking records appear here -->
                     </tbody>
 
                 </table>
 
             </div>
         </div>
-
 
         <!-- Booking Reports -->
         <div class="card shadow mb-4">
@@ -198,6 +180,31 @@
             </div>
 
             <div class="card-body">
+
+                <!-- Search by Booking ID -->
+                <h6>Search by Booking ID</h6>
+
+                <div class="row mb-3">
+
+                    <div class="col-md-10 mb-2">
+                        <input type="number"
+                               id="reportBookingID"
+                               class="form-control"
+                               placeholder="Enter Booking ID"
+                               min="1">
+                    </div>
+
+                    <div class="col-md-2 mb-2">
+                        <button type="button"
+                                id="searchByIDButton"
+                                class="btn btn-info text-white w-100">
+                            Search
+                        </button>
+                    </div>
+
+                </div>
+
+                <hr>
 
                 <!-- Route Report -->
                 <h6>Search by Route</h6>
@@ -275,10 +282,18 @@
 
                 </div>
 
-                <!-- Show All Button -->
+                <hr>
+
+                <!-- Clear Search and Show All Buttons -->
                 <button type="button"
-                        class="btn btn-secondary"
-                        onclick="loadBookings()">
+                        id="clearSearchButton"
+                        class="btn btn-secondary me-2">
+                    Clear Search
+                </button>
+
+                <button type="button"
+                        id="showAllButton"
+                        class="btn btn-primary">
                     Show All Bookings
                 </button>
 
@@ -289,10 +304,8 @@
 
     </div>
 
-
     <!-- JavaScript -->
     <script src="js/app.js"></script>
 
 </body>
-
 </html>
