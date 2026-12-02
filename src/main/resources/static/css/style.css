@@ -1,59 +1,154 @@
 
+/* General Page Styling */
 body {
-    background-color: #f4f7fb;
+    background-color: #e9eef5;
     font-family: Arial, sans-serif;
+    color: #263449;
 }
 
+/* Navigation Bar */
 .navbar {
     padding: 15px 0;
+    background-color: #172b4d !important;
+    box-shadow: 0 3px 12px rgba(15, 30, 55, 0.18);
 }
 
 .navbar-brand {
     font-size: 22px;
     font-weight: bold;
+    letter-spacing: 0.3px;
 }
 
+/* Main Heading */
 h2 {
-    color: #243b64;
+    color: #172b4d;
     font-weight: bold;
 }
 
+/* Cards */
 .card {
-    border: none;
-    border-radius: 10px;
+    border: 1px solid #d8e0eb;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(23, 43, 77, 0.07) !important;
 }
 
 .card-header {
-    padding: 15px;
+    padding: 15px 18px;
+    background-color: #243b64 !important;
+    color: #ffffff !important;
+    border-bottom: none;
+}
+
+.card-header h5 {
+    font-weight: 600;
+}
+
+/* Form Fields */
+.form-label {
+    color: #34445c;
+    font-weight: 600;
+    font-size: 14px;
 }
 
 .form-control {
-    border-radius: 6px;
-    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    padding: 10px 12px;
+    background-color: #f8fafc;
+    color: #243449;
+    transition: 0.2s ease;
 }
 
 .form-control:focus {
-    border-color: #0d6efd;
-    box-shadow: 0 0 5px rgba(13, 110, 253, 0.25);
+    background-color: #ffffff;
+    border-color: #4779bd;
+    box-shadow: 0 0 0 3px rgba(71, 121, 189, 0.15);
 }
 
+/* Buttons */
 .btn {
     padding: 9px 18px;
-    border-radius: 6px;
+    border-radius: 7px;
+    font-weight: 600;
+    transition: all 0.2s ease;
 }
 
+.btn:hover {
+    transform: translateY(-1px);
+}
+
+.btn-success {
+    background-color: #287a62;
+    border-color: #287a62;
+}
+
+.btn-success:hover {
+    background-color: #20634f;
+}
+
+.btn-primary {
+    background-color: #294d7e;
+    border-color: #294d7e;
+}
+
+.btn-primary:hover {
+    background-color: #1e3c65;
+}
+
+.btn-info {
+    background-color: #4779a8;
+    border-color: #4779a8;
+}
+
+.btn-info:hover {
+    background-color: #35658f;
+}
+
+/* Bookings Table */
 .table {
     vertical-align: middle;
+    margin-bottom: 0;
 }
 
 .table th {
     white-space: nowrap;
+    background-color: #243b64 !important;
+    color: #ffffff !important;
+    font-weight: 600;
+    padding: 12px;
 }
 
-.table thead {
-    background-color: #e9eef7;
+.table td {
+    padding: 11px 12px;
+    color: #34445c;
 }
 
+.table-striped > tbody > tr:nth-of-type(odd) > * {
+    background-color: #edf2f8;
+}
+
+.table-striped > tbody > tr:nth-of-type(even) > * {
+    background-color: #ffffff;
+}
+
+.table tbody tr:hover > * {
+    background-color: #dce8f6;
+}
+
+/* Alerts */
+.alert {
+    border-radius: 7px;
+    font-size: 14px;
+}
+
+/* Horizontal Dividers */
+hr {
+    border-color: #cbd5e1;
+    opacity: 0.8;
+}
+
+/* Mobile Responsive */
 @media (max-width: 768px) {
     h2 {
         font-size: 22px;
@@ -61,5 +156,17 @@ h2 {
 
     .card-body {
         padding: 15px;
+    }
+
+    .navbar-brand {
+        font-size: 19px;
+    }
+
+    .table {
+        font-size: 13px;
+    }
+
+    .btn {
+        padding: 8px 12px;
     }
 }

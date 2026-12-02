@@ -1,8 +1,10 @@
 
 package com.example.bustravelbooking.service.impl;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Random;
 import java.util.stream.Collectors;
 
 import org.springframework.stereotype.Service;
@@ -16,13 +18,29 @@ import com.example.bustravelbooking.service.BusBookingService;
 public class BusBookingServiceImpl implements BusBookingService {
 
     private final BusRepository busRepository;
+    private final Random random = new Random();
 
     public BusBookingServiceImpl(BusRepository busRepository) {
         this.busRepository = busRepository;
     }
 
+    // Generate a random bus number
+    private String generateBusNumber() {
+        int number = 1000 + random.nextInt(9000);
+        return "KA99ZZ" + number;
+    }
+
+    // Generate random ticket fare between Rs. 300 and Rs. 1000
+    private BigDecimal generateTicketFare() {
+        int fare = 300 + random.nextInt(701);
+        return BigDecimal.valueOf(fare);
+    }
+
     @Override
     public BusBookingDTO addBooking(BusBookingDTO bookingDTO) {
+
+        bookingDTO.setBusNumber(generateBusNumber());
+        bookingDTO.setTicketFare(generateTicketFare());
 
         validateBooking(bookingDTO, null);
 
@@ -56,6 +74,10 @@ public class BusBookingServiceImpl implements BusBookingService {
 
         BusBooking existingBooking = busRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Booking not found"));
+
+        // Retain the originally assigned bus and fare
+        bookingDTO.setBusNumber(existingBooking.getBusNumber());
+        bookingDTO.setTicketFare(existingBooking.getTicketFare());
 
         validateBooking(bookingDTO, id);
 
@@ -108,7 +130,14 @@ public class BusBookingServiceImpl implements BusBookingService {
 
     private void validateBooking(BusBookingDTO dto, Integer currentBookingId) {
 
+        if (dto.getPassengerName() == null
+                || dto.getPassengerName().trim().isEmpty()) {
+            throw new IllegalArgumentException("Passenger name is required");
+        }
+
         if (dto.getSource() == null || dto.getDestination() == null
+                || dto.getSource().trim().isEmpty()
+                || dto.getDestination().trim().isEmpty()
                 || dto.getSource().trim().equalsIgnoreCase(dto.getDestination().trim())) {
             throw new IllegalArgumentException(
                     "Source and destination must be different");
@@ -124,10 +153,6 @@ public class BusBookingServiceImpl implements BusBookingService {
                 || dto.getTravelDate().isBefore(LocalDate.now())) {
             throw new IllegalArgumentException(
                     "Travel date must be today or in the future");
-        }
-
-        if (dto.getBusNumber() == null || dto.getBusNumber().trim().isEmpty()) {
-            throw new IllegalArgumentException("Bus number is required");
         }
 
         List<BusBooking> existingBookings =
