@@ -50,14 +50,101 @@ A web-based Bus Travel Booking Management System developed using Spring Boot, My
 
 ## Project Architecture
 
-The project follows a layered architecture:
+The Bus Travel Booking Management System follows a layered architecture using Spring Boot. The project is organized into different packages, with each package responsible for a specific task. This structure improves code organization, maintainability, and separation of concerns.
 
-1. **Controller Layer:** Handles HTTP requests and REST API endpoints.
-2. **Service Layer:** Contains the business logic and booking operations.
-3. **Repository Layer:** Communicates with the MySQL database using Spring Data JPA.
-4. **Entity Layer:** Represents the database tables.
-5. **DTO Layer:** Transfers booking data between frontend and backend.
-6. **Frontend Layer:** Provides the user interface using HTML, CSS, Bootstrap, and JavaScript.
+### Project Structure
+
+```text
+Bus-Travel-Booking-Management-System/
+│
+├── src/
+│   └── main/
+│       ├── java/
+│       │   └── com/example/bustravelbooking/
+│       │       │
+│       │       ├── controller/
+│       │       │   └── BusBookingController.java
+│       │       │
+│       │       ├── service/
+│       │       │   ├── BusBookingService.java
+│       │       │   └── impl/
+│       │       │       └── BusBookingServiceImpl.java
+│       │       │
+│       │       ├── repository/
+│       │       │   └── BusBookingRepository.java
+│       │       │
+│       │       ├── entity/
+│       │       │   └── BusBooking.java
+│       │       │
+│       │       ├── dto/
+│       │       │   └── BusBookingDTO.java
+│       │       │
+│       │       └── BusTravelBookingApplication.java
+│       │
+│       └── resources/
+│           ├── static/
+│           │   ├── css/
+│           │   │   └── style.css
+│           │   ├── js/
+│           │   │   └── app.js
+│           │   └── index.html
+│           │
+│           └── application.properties
+│
+├── screenshots/
+│   ├── ui/
+│   └── postman/
+│
+├── pom.xml
+└── README.md
+```
+
+### Description of Project Components
+
+**1. Controller Layer**
+- Handles incoming HTTP requests.
+- Defines REST API endpoints for booking operations.
+- Communicates with the Service Layer.
+
+**2. Service Layer**
+- Contains the business logic of the application.
+- Performs booking operations and validations.
+- Handles adding, updating, deleting, and retrieving bookings.
+
+**3. Repository Layer**
+- Handles communication with the MySQL database.
+- Uses Spring Data JPA to perform database operations.
+
+**4. Entity Layer**
+- Contains the `BusBooking` entity class.
+- Represents booking records in the MySQL database.
+
+**5. DTO Layer**
+- Contains the `BusBookingDTO` class.
+- Transfers booking information between the frontend and backend.
+
+**6. Frontend Static Resources**
+- `index.html` defines the webpage structure.
+- `style.css` manages the webpage appearance and layout.
+- `app.js` handles frontend interactions and API communication.
+
+**7. Application Properties**
+- Contains application configuration.
+- Defines database connection settings and server configuration.
+
+**8. Main Application Class**
+- `BusTravelBookingApplication.java` is the entry point of the Spring Boot application.
+- Starts the application using Spring Boot.
+
+### Working Flow
+
+1. The user enters booking details through the frontend.
+2. JavaScript collects the details and sends an HTTP request to the Spring Boot REST API using Fetch API.
+3. The Controller Layer receives the request.
+4. The Service Layer performs business logic and validation.
+5. The Repository Layer communicates with the MySQL database using Spring Data JPA.
+6. The backend sends a JSON response to the frontend.
+7. JavaScript processes the response and displays the result to the user.
 
 ## REST API Endpoints
 
