@@ -10,18 +10,32 @@ const searchByIDButton = document.getElementById("searchByIDButton");
 const clearSearchButton = document.getElementById("clearSearchButton");
 const showAllButton = document.getElementById("showAllButton");
 
+const passengerNameInput = document.getElementById("passengerName");
+
+// Set minimum travel date
 document.getElementById("travelDate").min = new Date().toLocaleDateString("en-CA");
 document.getElementById("reportDate").min = new Date().toLocaleDateString("en-CA");
 
+// Event listeners
 searchByIDButton.addEventListener("click", searchByID);
 clearSearchButton.addEventListener("click", clearSearch);
 showAllButton.addEventListener("click", loadBookings);
 
+// Passenger name validation using input eventListener
+passengerNameInput.addEventListener("input", function() {
+
+    // Allow only uppercase letters, lowercase letters and spaces
+    this.value = this.value.replace(/[^a-zA-Z ]/g, "");
+
+});
+
+// Display messages
 function showMessage(element, message, type) {
     element.textContent = message;
     element.className = "mt-3 alert alert-" + type;
 }
 
+// Get error message
 async function getErrorMessage(response) {
     try {
         const data = await response.json();
@@ -33,14 +47,42 @@ async function getErrorMessage(response) {
 
 // Create or update booking
 bookingForm.addEventListener("submit", async function(event) {
+
     event.preventDefault();
 
     const bookingID = document.getElementById("bookingID").value;
 
+    const passengerName = passengerNameInput.value.trim();
+
+    // Validate passenger name
+    if (!/^[a-zA-Z]+(?: [a-zA-Z]+)*$/.test(passengerName)) {
+        showMessage(
+            formMessage,
+            "Passenger name should contain only uppercase and lowercase letters.",
+            "warning"
+        );
+        passengerNameInput.focus();
+        return;
+    }
+
+    const source = document.getElementById("source").value;
+    const destination = document.getElementById("destination").value;
+
+    // Validate source and destination
+    if (!source || !destination) {
+        showMessage(formMessage, "Please select source and destination cities.", "warning");
+        return;
+    }
+
+    if (source === destination) {
+        showMessage(formMessage, "Source and destination cannot be the same.", "warning");
+        return;
+    }
+
     const bookingData = {
-        passengerName: document.getElementById("passengerName").value.trim(),
-        source: document.getElementById("source").value.trim(),
-        destination: document.getElementById("destination").value.trim(),
+        passengerName: passengerName,
+        source: source,
+        destination: destination,
         travelDate: document.getElementById("travelDate").value,
         seatNumber: Number(document.getElementById("seatNumber").value)
     };
@@ -109,20 +151,25 @@ async function loadBookings() {
 
 // Display bookings
 function displayBookings(bookings) {
+
     bookingTableBody.replaceChildren();
 
     if (bookings.length === 0) {
         const row = document.createElement("tr");
         const cell = document.createElement("td");
+
         cell.colSpan = 9;
         cell.textContent = "No bookings found.";
         cell.className = "text-center";
+
         row.appendChild(cell);
         bookingTableBody.appendChild(row);
+
         return;
     }
 
     bookings.forEach(booking => {
+
         const row = document.createElement("tr");
 
         const values = [
@@ -156,17 +203,38 @@ function displayBookings(bookings) {
 
         actionCell.appendChild(editButton);
         actionCell.appendChild(cancelButton);
+
         row.appendChild(actionCell);
         bookingTableBody.appendChild(row);
     });
 }
 
+// Preserve an existing city when editing older bookings
+function setSelectValue(selectElement, value) {
+
+    const existingOption = Array.from(selectElement.options)
+        .find(option => option.value === value);
+
+    if (!existingOption && value) {
+        const option = document.createElement("option");
+        option.value = value;
+        option.textContent = value;
+        selectElement.appendChild(option);
+    }
+
+    selectElement.value = value;
+}
+
 // Edit booking
 function editBooking(booking) {
+
     document.getElementById("bookingID").value = booking.bookingID;
+
     document.getElementById("passengerName").value = booking.passengerName;
-    document.getElementById("source").value = booking.source;
-    document.getElementById("destination").value = booking.destination;
+
+    setSelectValue(document.getElementById("source"), booking.source);
+    setSelectValue(document.getElementById("destination"), booking.destination);
+
     document.getElementById("travelDate").value = booking.travelDate;
     document.getElementById("seatNumber").value = booking.seatNumber;
 
@@ -180,16 +248,20 @@ function editBooking(booking) {
 
 // Cancel booking
 async function cancelBooking(id) {
+
     if (!confirm("Are you sure you want to cancel this booking?")) return;
 
     try {
-        const response = await fetch(`${API_URL}/${id}`, { method: "DELETE" });
+        const response = await fetch(`${API_URL}/${id}`, {
+            method: "DELETE"
+        });
 
         if (!response.ok) {
             throw new Error(await getErrorMessage(response));
         }
 
         showMessage(formMessage, "Booking cancelled successfully!", "success");
+
         await loadBookings();
 
     } catch (error) {
@@ -199,6 +271,7 @@ async function cancelBooking(id) {
 
 // Search by ID
 async function searchByID() {
+
     const bookingID = document.getElementById("reportBookingID").value.trim();
 
     if (!bookingID || Number(bookingID) <= 0) {
@@ -214,6 +287,7 @@ async function searchByID() {
         }
 
         const data = await response.json();
+
         displayBookings([data]);
         showMessage(reportMessage, "1 booking found.", "success");
 
@@ -225,6 +299,7 @@ async function searchByID() {
 
 // Search by route
 async function searchByRoute() {
+
     const source = document.getElementById("reportSource").value.trim();
     const destination = document.getElementById("reportDestination").value.trim();
 
@@ -234,11 +309,13 @@ async function searchByRoute() {
     }
 
     const params = new URLSearchParams({ source, dest: destination });
+
     searchBookings(`${API_URL}/reports/route?${params}`);
 }
 
 // Search by date
 async function searchByDate() {
+
     const travelDate = document.getElementById("reportDate").value;
 
     if (!travelDate) {
@@ -247,11 +324,13 @@ async function searchByDate() {
     }
 
     const params = new URLSearchParams({ travelDate });
+
     searchBookings(`${API_URL}/reports/date?${params}`);
 }
 
 // Search by passenger
 async function searchByPassenger() {
+
     const passengerName = document.getElementById("reportPassenger").value.trim();
 
     if (!passengerName) {
@@ -260,11 +339,13 @@ async function searchByPassenger() {
     }
 
     const params = new URLSearchParams({ passengerName });
+
     searchBookings(`${API_URL}/reports/passenger?${params}`);
 }
 
 // Common report search
 async function searchBookings(url) {
+
     try {
         const response = await fetch(url);
 
@@ -273,8 +354,14 @@ async function searchBookings(url) {
         }
 
         const bookings = await response.json();
+
         displayBookings(bookings);
-        showMessage(reportMessage, bookings.length + " booking(s) found.", "success");
+
+        showMessage(
+            reportMessage,
+            bookings.length + " booking(s) found.",
+            "success"
+        );
 
     } catch (error) {
         displayBookings([]);
@@ -284,6 +371,7 @@ async function searchBookings(url) {
 
 // Clear search
 function clearSearch() {
+
     document.getElementById("reportBookingID").value = "";
     document.getElementById("reportSource").value = "";
     document.getElementById("reportDestination").value = "";
@@ -296,4 +384,5 @@ function clearSearch() {
     loadBookings();
 }
 
+// Load bookings when page opens
 document.addEventListener("DOMContentLoaded", loadBookings);

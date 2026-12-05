@@ -5,6 +5,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Bus Travel Booking Management System</title>
 
     <!-- Bootstrap 5 CSS -->
@@ -61,21 +62,45 @@
                         <!-- Source -->
                         <div class="col-md-6 mb-3">
                             <label class="form-label">Source</label>
-                            <input type="text"
-                                   id="source"
-                                   class="form-control"
-                                   maxlength="50"
-                                   required>
+                            <select id="source"
+                                    class="form-select"
+                                    required>
+                                <option value="">Select Source City</option>
+                                <option value="Bengaluru">Bengaluru</option>
+                                <option value="Mysuru">Mysuru</option>
+                                <option value="Mangaluru">Mangaluru</option>
+                                <option value="Vijayapura">Vijayapura</option>
+                                <option value="Hubballi">Hubballi</option>
+                                <option value="Belagavi">Belagavi</option>
+                                <option value="Shivamogga">Shivamogga</option>
+                                <option value="Davanagere">Davanagere</option>
+                                <option value="Tumakuru">Tumakuru</option>
+                                <option value="Udupi">Udupi</option>
+                                <option value="Hassan">Hassan</option>
+                                <option value="Chikkamagaluru">Chikkamagaluru</option>
+                            </select>
                         </div>
 
                         <!-- Destination -->
                         <div class="col-md-6 mb-3">
                             <label class="form-label">Destination</label>
-                            <input type="text"
-                                   id="destination"
-                                   class="form-control"
-                                   maxlength="50"
-                                   required>
+                            <select id="destination"
+                                    class="form-select"
+                                    required>
+                                <option value="">Select Destination City</option>
+                                <option value="Bengaluru">Bengaluru</option>
+                                <option value="Mysuru">Mysuru</option>
+                                <option value="Mangaluru">Mangaluru</option>
+                                <option value="Vijayapura">Vijayapura</option>
+                                <option value="Hubballi">Hubballi</option>
+                                <option value="Belagavi">Belagavi</option>
+                                <option value="Shivamogga">Shivamogga</option>
+                                <option value="Davanagere">Davanagere</option>
+                                <option value="Tumakuru">Tumakuru</option>
+                                <option value="Udupi">Udupi</option>
+                                <option value="Hassan">Hassan</option>
+                                <option value="Chikkamagaluru">Chikkamagaluru</option>
+                            </select>
                         </div>
 
                         <!-- Travel Date -->
